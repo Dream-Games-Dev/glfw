@@ -2517,7 +2517,9 @@ void _glfwPollEventsWin32(void)
     handle = GetActiveWindow();
     if (handle)
     {
-        window = GetPropW(handle, L"GLFW");
+        DWORD process = 0;
+        GetWindowThreadProcessId(handle, &process);
+        window = process == GetCurrentProcessId() ? GetPropW(handle, L"GLFW") : NULL;
         if (window)
         {
             int i;
