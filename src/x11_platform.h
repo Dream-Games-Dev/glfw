@@ -134,6 +134,7 @@ typedef int (* PFN_XFreeCursor)(Display*,Cursor);
 typedef void (* PFN_XFreeEventData)(Display*,XGenericEventCookie*);
 typedef int (* PFN_XFreeGC)(Display*,GC);
 typedef int (* PFN_XFreePixmap)(Display*,Pixmap);
+typedef char* (* PFN_XGetAtomName)(Display*,Atom);
 typedef int (* PFN_XGetErrorText)(Display*,int,char*,int);
 typedef Bool (* PFN_XGetEventData)(Display*,XGenericEventCookie*);
 typedef char* (* PFN_XGetICValues)(XIC,...);
@@ -248,6 +249,7 @@ typedef void (* PFN_Xutf8SetWMProperties)(Display*,Window,const char*,const char
 #define XFreeEventData _glfw.x11.xlib.FreeEventData
 #define XFreeGC _glfw.x11.xlib.FreeGC
 #define XFreePixmap _glfw.x11.xlib.FreePixmap
+#define XGetAtomName _glfw.x11.xlib.GetAtomName
 #define XGetErrorText _glfw.x11.xlib.GetErrorText
 #define XGetEventData _glfw.x11.xlib.GetEventData
 #define XGetICValues _glfw.x11.xlib.GetICValues
@@ -718,6 +720,7 @@ typedef struct _GLFWlibraryX11
         PFN_XFreeEventData FreeEventData;
         PFN_XFreeGC FreeGC;
         PFN_XFreePixmap FreePixmap;
+        PFN_XGetAtomName GetAtomName;
         PFN_XGetErrorText GetErrorText;
         PFN_XGetEventData GetEventData;
         PFN_XGetICValues GetICValues;

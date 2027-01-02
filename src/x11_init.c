@@ -1405,6 +1405,8 @@ int _glfwInitX11(void)
         _glfwPlatformGetModuleSymbol(_glfw.x11.xlib.handle, "XFreeGC");
     _glfw.x11.xlib.FreePixmap = (PFN_XFreePixmap)
         _glfwPlatformGetModuleSymbol(_glfw.x11.xlib.handle, "XFreePixmap");
+    _glfw.x11.xlib.GetAtomName = (PFN_XGetAtomName)
+        _glfwPlatformGetModuleSymbol(_glfw.x11.xlib.handle, "XGetAtomName");
     _glfw.x11.xlib.GetErrorText = (PFN_XGetErrorText)
         _glfwPlatformGetModuleSymbol(_glfw.x11.xlib.handle, "XGetErrorText");
     _glfw.x11.xlib.GetEventData = (PFN_XGetEventData)
